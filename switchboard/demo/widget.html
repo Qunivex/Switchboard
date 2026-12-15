@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lumi chat (demo widget)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f1f1f; }
+    .widget { height: 100%; display: flex; flex-direction: column; }
+    .w-head { padding: 12px 14px; background: #185FA5; color: #fff; font-weight: 500; }
+    .w-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #fafbfc; }
+    .divider, .powered, .notice-line { align-self: center; font-size: 11px; color: #777; }
+    .notice-line { font-size: 12px; color: #444; background: #eee; padding: 3px 10px; border-radius: 999px; }
+    .entry { display: flex; gap: 8px; align-items: flex-end; }
+    .entry.me { flex-direction: row-reverse; }
+    .avatar { width: 26px; height: 26px; border-radius: 50%; background: #185FA5; color: #fff; display: grid; place-items: center; font-size: 12px; flex: none; }
+    .stack { max-width: 78%; display: grid; gap: 2px; }
+    .author { font-size: 11px; color: #555; }
+    .text { padding: 8px 11px; border-radius: 12px; background: #E6F1FB; white-space: pre-wrap; }
+    .entry.me .text { background: #185FA5; color: #fff; }
+    .stamp { font-size: 11px; color: #777; }
+    .entry.me .stamp { text-align: right; }
+    .feedback { display: flex; gap: 4px; }
+    .feedback button { border: 1px solid #ddd; background: #fff; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .typing-dots { display: flex; gap: 3px; padding: 10px 12px; background: #E6F1FB; border-radius: 12px; }
+    .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: #185FA5; opacity: 0.5; }
+    .composer { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #e3e3e3; align-items: flex-end; }
+    .box { flex: 1; min-height: 38px; max-height: 120px; overflow-y: auto; border: 1px solid #ccc; border-radius: 10px; padding: 8px 10px; outline: none; }
+    .box:empty::before { content: attr(data-placeholder); color: #999; }
+    .box[contenteditable="false"] { background: #f1f1f1; }
+    .icon-btn { width: 38px; height: 38px; border: 0; border-radius: 10px; background: #185FA5; color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .icon-btn.plain { background: #eee; color: #444; }
+    .icon-btn:disabled { opacity: 0.4; cursor: default; }
+    .restart { align-self: center; border: 1px solid #185FA5; background: #fff; color: #185FA5; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="w-head">Lumi · Lumen Bank assistant</div>
+    <div class="w-log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="composer">
+      <button class="icon-btn plain" type="button" aria-label="Attach a file">+</button>
+      <div class="box" id="box" contenteditable="true" role="textbox" aria-label="Write a message" data-placeholder="Write a message…"></div>
+      <button class="icon-btn" id="sendBtn" type="button" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8l14-6-6 14-2-6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <script src="widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lumen Bank | Help centre (demo)</title>
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    :root { --brand: #185FA5; --soft: #E6F1FB; --page: #f2f6fa; }
+    .page { width: min(720px, calc(100% - 32px)); margin: 24px 0; }
+    .page h2 { font-weight: 500; font-size: 18px; }
+    .page input { border: 1px solid rgba(0,0,0,0.15); border-radius: 8px; padding: 8px 10px; font: inherit; }
+    .launcher { position: fixed; right: 24px; bottom: 24px; height: 48px; border-radius: 24px; padding: 0 20px; }
+    #lumen-chat-frame {
+      position: fixed; right: 24px; bottom: 84px; width: 380px; height: 540px; border: 0; border-radius: 14px;
+      background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">Demo page for Switchboard. Lumen Bank is a fictional company. Its chat runs in a frame from another site, like most real chat widgets.</div>
+  <header><h1>Lumen Bank</h1><p>Savings · Help centre</p></header>
+  <main class="page">
+    <h2>Questions about savings?</h2>
+    <p>Our assistant Lumi can tell you about savings rates. Open the chat with the button in the corner.</p>
+    <label>Search help articles <input type="search" placeholder="Search"></label>
+  </main>
+  <button class="launcher" id="launcher" aria-label="Open chat">Chat with us</button>
+  <script>
+    // The chat window is served from a different site (origin) than this page, the way chat
+    // vendors' widgets are. localhost and 127.0.0.1 count as different sites.
+    const params = new URLSearchParams(location.search);
+    const other = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+    const frameOrigin = params.get('frame') || `${location.protocol}//${other}:${location.port}`;
+    let frame = null;
+    document.getElementById('launcher').addEventListener('click', () => {
+      if (frame) { frame.remove(); frame = null; return; }
+      frame = document.createElement('iframe');
+      frame.id = 'lumen-chat-frame';
+      frame.title = 'Chat with Lumi';
+      frame.src = frameOrigin + '/widget.html';
+      document.body.append(frame);
+    });
+    if (params.has('open')) document.getElementById('launcher').click();
+  </script>
+</body>
+</html>

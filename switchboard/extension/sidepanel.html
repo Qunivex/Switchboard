@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switchboard</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Switchboard</div>
+    <div class="top-actions">
+      <button id="exportBtn" class="ghost" title="Save the conversation as a Markdown file">Export</button>
+      <button id="settingsBtn" class="ghost" aria-expanded="false" title="Settings">Settings</button>
+    </div>
+  </header>
+
+  <section id="settings" class="settings" hidden>
+    <label class="check">
+      <input id="alerts" type="checkbox">
+      <span>Notify me when a chatbot replies <em>(only when Switchboard and that chat aren't in view)</em></span>
+    </label>
+    <label class="check">
+      <input id="fillOnly" type="checkbox">
+      <span>Only fill the site's message box. I'll press Send on the site myself.</span>
+    </label>
+    <div class="ai">
+      <label class="check">
+        <input id="aiDrafting" type="checkbox">
+        <span>Write drafts with Claude <em>(off by default)</em>
+          <small>Sends only the messages you select and your goal to Anthropic, with your own API key. While this is off, Switchboard sends nothing to any outside service.</small>
+        </span>
+      </label>
+      <div id="aiFields" class="ai-fields" hidden>
+        <label class="field">
+          <span>Claude API key</span>
+          <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+          <small>Stored only in this browser. Give the key a low spending limit.</small>
+        </label>
+        <label class="field">
+          <span>Drafting model</span>
+          <select id="model">
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 (fast, cheapest)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (smarter)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="row">
+      <button id="clearBtn" class="ghost danger">Clear conversation</button>
+      <button id="forgetBtn" class="ghost">Forget saved site setups</button>
+    </div>
+  </section>
+
+  <section class="bots">
+    <div id="botList" class="bot-list"></div>
+    <div class="add-row">
+      <input id="newName" type="text" placeholder="Name (optional)" maxlength="40">
+      <button id="addBtn" class="primary">Add this tab</button>
+    </div>
+    <div id="currentTab" class="current-tab"></div>
+  </section>
+
+  <section id="pickerBanner" class="picker" hidden>
+    <div id="pickerText"></div>
+    <div class="row wrap">
+      <button id="allowFrameBtn" class="ghost" hidden></button>
+      <button id="skipBtn" class="ghost" hidden>No Send button? Use Enter</button>
+      <button id="cancelPickBtn" class="ghost">Cancel setup</button>
+    </div>
+  </section>
+
+  <main id="timeline" class="timeline" aria-live="polite"></main>
+
+  <footer class="composer">
+    <div class="draft">
+      <div id="draftInfo" class="draft-info">Select messages above, then draft a message from them.</div>
+      <div class="row">
+        <input id="goal" type="text" placeholder="Goal, e.g. ask them to beat this price">
+        <button id="draftBtn" class="ghost">Draft</button>
+      </div>
+    </div>
+    <div class="row to-row">
+      <label for="to">To</label>
+      <select id="to"></select>
+    </div>
+    <textarea id="composerText" rows="3" placeholder="Write a message…  (Ctrl+Enter to send)"></textarea>
+    <div class="row send-row">
+      <span id="sendNote" class="note"></span>
+      <button id="sendBtn" class="primary">Send</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="vendors.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
